@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ExpenseTracker — Minimal enterprise personal expense and income tracker.">
+  <title>ExpenseTracker — Personal Finance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#top" class="brand" aria-label="ExpenseTracker Home">
+        <svg class="brand-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span class="brand-name">ExpenseTracker</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top" class="nav-link is-active" aria-current="page">Home</a>
+        <button type="button" id="about-btn" class="nav-link nav-btn">About</button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://github.com/ussufmahh/ExpanseTracker" class="nav-link nav-github" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-section" aria-labelledby="tracker-heading">
+      <div class="hero-header">
+        <h1 id="tracker-heading" class="page-title">Expense Tracker</h1>
+        <p class="page-subtitle">Monitor your balance, income, and daily spending in one place.</p>
+      </div>
+
+      <div class="summary-grid" aria-label="Financial summary">
+        <div class="summary-card">
+          <span class="summary-label">Total Balance</span>
+          <strong id="total-balance" class="summary-value">$0.00</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Income</span>
+          <strong id="total-income" class="summary-value is-income">+$0.00</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Expenses</span>
+          <strong id="total-expense" class="summary-value is-expense">-$0.00</strong>
+        </div>
+      </div>
+
+      <form id="transaction-form" class="entry-card" novalidate>
+        <div class="form-grid">
+          <div class="field-group field-title">
+            <label for="desc-input" class="field-label">Description</label>
+            <input
+              type="text"
+              id="desc-input"
+              name="description"
+              class="text-input"
+              placeholder="e.g. Groceries, Monthly Salary..."
+              autocomplete="off"
+              maxlength="80"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="amount-input" class="field-label">Amount ($)</label>
+            <input
+              type="number"
+              id="amount-input"
+              name="amount"
+              class="text-input"
+              placeholder="0.00"
+              step="0.01"
+              min="0.01"
+              inputmode="decimal"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="type-select" class="field-label">Type</label>
+            <select id="type-select" name="type" class="select-input">
+              <option value="expense" selected>Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="category-select" class="field-label">Category</label>
+            <select id="category-select" name="category" class="select-input">
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field-group field-submit">
+            <button type="submit" id="add-btn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Add</span>
+            </button>
+          </div>
+        </div>
+        <p id="form-error" class="form-error" role="alert" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <section class="transactions-section" aria-labelledby="transactions-heading">
+      <div class="section-bar">
+        <div class="section-title-group">
+          <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <h2 id="transactions-heading" class="section-title">Recent Transactions</h2>
+        </div>
+
+        <div class="section-controls">
+          <div class="filter-group" role="group" aria-label="Filter transactions">
+            <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="income">Income</button>
+            <button type="button" class="filter-btn" data-filter="expense">Expense</button>
+          </div>
+
+          <button type="button" id="clear-all-btn" class="clear-all-btn" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+            <span>Clear All</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+        </div>
+        <p id="empty-title" class="empty-title">No transactions yet</p>
+        <p id="empty-subtitle" class="empty-subtitle">Add an income or expense entry above to start tracking your balance.</p>
+      </div>
+
+      <ul id="transactions-list" class="transactions-list" aria-label="Transactions list" hidden></ul>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" class="modal-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-desc">
+    <div class="dialog-content">
+      <h3 id="confirm-dialog-title" class="dialog-title">Clear all transactions?</h3>
+      <p id="confirm-dialog-desc" class="dialog-desc">
+        This will permanently remove all saved income and expense records in this browser. This action cannot be undone.
+      </p>
+      <div class="dialog-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="confirm-accept-btn" class="btn btn-danger btn-sm">Clear All</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="about-dialog" class="modal-dialog" aria-labelledby="about-dialog-title" aria-describedby="about-dialog-desc">
+    <div class="dialog-content">
+      <h3 id="about-dialog-title" class="dialog-title">About ExpenseTracker</h3>
+      <p id="about-dialog-desc" class="dialog-desc">
+        ExpenseTracker is a lightweight, frontend-only personal finance tracker built with plain HTML5, CSS3, and Vanilla JavaScript for static Nginx, Docker, and Kubernetes deployments. All records are stored locally in browser <code>localStorage</code>.
+      </p>
+      <div class="dialog-actions">
+        <button type="button" id="about-close-btn" class="btn btn-primary btn-sm">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
